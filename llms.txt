@@ -1,0 +1,17 @@
+# Lai Man To
+
+Lai Man To is an AI engineer in Hong Kong. He studies Computer Engineering and AI at HKUST and graduates in spring 2027.
+
+## This site
+- https://tototofu123.github.io/ocr-mcp/ : A local OCR MCP tool that gives coding agents vision without sending images to external APIs. Runs vision-language models locally via llama.cpp.
+- https://github.com/tototofu123/ocr-mcp : Source code
+
+## Contact
+- Email: tototofu0601@gmail.com
+- GitHub: https://github.com/tototofu123
+- LinkedIn: https://www.linkedin.com/in/lai-man-to
+
+## Portfolio
+- https://tototofu.com/ : Main portfolio
+- https://lai.codes/ : Portfolio with CVs
+- https://tototofu123.github.io/ : Project hub
