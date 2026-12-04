@@ -8,12 +8,35 @@
 <style>
 body { background: #fff; color: #000; font-family: sans-serif; margin: 2em auto; max-width: 640px; padding: 0 1em; }
 a { color: #000; }
+h2 { font-size: 1.15em; margin: 1.5em 0 0.5em; }
+ul { padding-left: 20px; }
+li { margin-bottom: 0.4em; }
+code { font-family: monospace; }
 footer { margin-top: 2em; }
 </style>
 </head>
 <body>
 <h1>OCR-MCP</h1>
-<p>OCR Model Comparison Platform, benchmarks PaddleOCR, LightOnOCR, olmOCR, Chandra OCR, Dots MOCR, and Infinity Parser via llama.cpp.</p>
+<p>A local OCR MCP tool that gives coding agents vision without sending images to external APIs. It runs vision-language models via llama.cpp on your own machine, with automatic model routing based on the image content type.</p>
+<p>Free LLMs have no vision endpoint. In a coding agent like opencode or Claude, there is no way to pass a screenshot, a DevTools panel, or a scanned document into the conversation. This solves that: give the agent a file path, it calls the OCR tool, gets back text, and keeps reasoning.</p>
+<h2>The models</h2>
+<ul>
+<li><b>PaddleOCR-VL, 1.6B.</b> Chinese, CJK, and mixed language.</li>
+<li><b>LightOnOCR-2, 1.0B.</b> General text, numbers, and forms. Fast.</li>
+<li><b>Chandra OCR v2, 2.0B.</b> Chinese and handwriting.</li>
+<li><b>Chandra OCR v1, 8.0B.</b> Dense text, high accuracy.</li>
+<li><b>olmOCR-2, 7.0B.</b> Code, technical content, and English.</li>
+<li><b>Infinity Parser, 7.0B.</b> Code, tables, and structured content.</li>
+<li><b>Dots MOCR, 1.8B.</b> General text, mixed language.</li>
+</ul>
+<h2>Task-hint routing</h2>
+<p>Pass a task hint and the dispatcher picks the best model on its own, falling back to the next model on timeout or empty output. Hints are chinese, traditional-chinese, code, screenshot, table, form, handwriting, accurate, and fast.</p>
+<h2>How to use it</h2>
+<p>You need llama.cpp built with llama-server, and the GGUF model files in ~/.llama/models. Then run one image with a hint:</p>
+<p><code>python run_parallel.py --image screenshot.png --task-hint code</code></p>
+<p>Or force one model:</p>
+<p><code>python run_parallel.py --image photo.png --model paddleocr</code></p>
+<p>Batch runs go against the sources folder, and rank_models.py scores and compares the results. No benchmark results are published yet.</p>
 <p><a href="https://github.com/tototofu123/ocr-mcp">github.com/tototofu123/ocr-mcp</a></p>
 <footer><a href="https://tototofu123.github.io/">Hub</a> | <a href="https://tototofu.com/">tototofu.com</a> | <a href="https://tototofu.com/certificates">Certificates</a> | <a href="https://tototofu.eu.cc/">Perihel daily</a> | <a href="https://laimanto.eu.cc/">LinkedIn status</a> | <a href="https://totolai.eu.cc/">Recent commits</a> | <a href="https://tototofu123.github.io/music-shuffler/">Music Shuffler demo</a> | <a href="https://tototofu123.github.io/mini-projects/">Mini Projects demo</a> | <a href="https://tototofu123.github.io/privacy.html">Privacy</a></footer>
 <script src="https://pub-c0c79e0aa41a4ab3b2471f33a653b969.r2.dev/promo.js"></script>
